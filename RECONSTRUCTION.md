@@ -50,22 +50,16 @@ Sketchpad source was recently solved (in commit
 different reason, at line 656.
 
 ```text
-error in user program: line 656, column 33: found '(error: '@circled_v@' is not a recognised glyph name)
++sk.tx2as:851:39
++found arrow after an unexpected macro terminator
 ```
 
-The @circled_v@ symbol should probably be @circle@@or@, the
-exclusive-or operation (see section 6-2.7 "WORD ASSEMBLY" of the TX-2
-Users Handbook.  However, the assembler does not yet support this
-operation.
 
 ## Current Assembly Frontier
 
-Graham Goudeau's mechanical repairs R001-R004 moved the first
-diagnostic to line 657 in the version of the code he was working with.
-However those problems had already been fixed upstream.
-
-Hence the current failure point is still as described under
-"Unmodified Assembly Baseline".
+Some of Graham Goudeau's repairs identified as "R..." have been
+skipped as they were not necessary, but they are indicated in the
+table below, along with the changes that have been applied.
 
 ## Evidence Order
 
@@ -90,9 +84,18 @@ the reconstruction log.
 - `inferred`: Program constraints select one reading, but no direct copy
   proves it.
 - `speculative`: More than one reading remains plausible.
+- `wild-guesses`: Almost any reading could be possible (we try to only
+  make changes of this kind in order to work around a problem that
+  would otherwise prevent progress entirely).
 
-Do not place speculative text in the canonical assembly file unless the
-file marks it clearly and the log records the alternatives.
+Do not place speculative (or guesswork) text in the canonical assembly
+file unless the file marks it clearly and the log records the
+alternatives.
+
+Where we have used "guesswork" the idea behind this is that we can try
+to get the Sketchpad program partly working, and then come back to
+those guesses, and try to determine from the behaviour of the program
+which instruction is likely correct.
 
 ## Reconstruction Log
 
@@ -103,6 +106,7 @@ file marks it clearly and the log records the alternatives.
 | R003 | `sk.tx2as:484` | verified | Later `GORR` copies at `sk.tx2as:3112` and `sk2.tx2as:691,3809` (but this is out-of-date, as mentioned above) | Explicit zero preserves the printed blank address and satisfies the parser. |
 | R004 | `sk.tx2as:492-504` | mechanical | The source invokes `ERROR1` only after both definitions; validator uses one-pass macro lookup | Obsolete since the assembler now supports calling macros before they are defined. |
 | R005 | `sk.tx2as:657,678,696,718,3189,4157,4178,4196,4218` | mechanical | Printed compound XOR glyph; Users Handbook section 6-2.7 | Markup `@xor@` replaces the unsupported compound-glyph name `@circled_v@`. |
+| R006 | `sk.tx2as:830,832` | wild-guesswork | Very blurred glyphs, mostly guesswork | Read both missing bit numbers as `8`; we will need to come back and try to verify these changes on the basis of the behaviour of the program. These lines were marked with "XXX: GUESSWORK".|
 
 ## Publication Gate
 
