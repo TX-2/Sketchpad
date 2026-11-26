@@ -882,10 +882,10 @@ READIT@arr@     @sup_1@STE READITEX
                 REX @sub_alpha@ 0
                 hSXL @sub_alpha@ *47TABLE
                 hJPQ ALLREAD
-                LDA @sub_?@ 47TABLE+1
+                LDA @sub_alpha@ 47TABLE+1 [XXX: GUESSWORK: the @sub_alpha@ is a guess, based on the surrounding code, the original is entirely illegible.]
                 STA 76BUT
-                INX @sub_?@ 1
-                DPX @sub_?@ 76TABLE
+                INX @sub_alpha@ 1
+                DPX @sub_alpha@ 76TABLE
 PAGE1D@arr@     SKZ @sub_1@@sub_dot@@sub_6@ 76BUT [Handwritten: "<- JUNK 2.1", "JUNK" is crossed out]
                 hJPQ STOPMOVEP
                 SKZ @sub_1@@sub_dot@@sub_?@ 76BUT

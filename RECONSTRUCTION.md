@@ -157,6 +157,7 @@ which instruction is likely correct.
 | R004 | `sk.tx2as:492-504` | mechanical | The source invokes `ERROR1` only after both definitions; validator uses one-pass macro lookup | Obsolete since the assembler now supports calling macros before they are defined. |
 | R005 | `sk.tx2as:657,678,696,718,3189,4157,4178,4196,4218` | mechanical | Printed compound XOR glyph; Users Handbook section 6-2.7 | Markup `@xor@` replaces the unsupported compound-glyph name `@circled_v@`. |
 | R006 | `sk.tx2as:830,832` | wild-guesswork | Very blurred glyphs, mostly guesswork | Read both missing bit numbers as `8`; we will need to come back and try to verify these changes on the basis of the behaviour of the program. These lines were marked with "XXX: GUESSWORK".|
+| R007a | `sk.tx2as:885,887,888` | speculative | PDF pages 24 and 25; surrounding uses of subscript use `α` with 47TABLE, it's a reasonable assumption that the unreadable blob is also `α` | Restore three `α` subscripts |
 
 ## Publication Gate
 
