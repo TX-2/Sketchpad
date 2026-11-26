@@ -7,6 +7,15 @@ Sutherland's Sketchpad.  The listing must assemble with a documented
 cross-assembler and reproduce the printed octal words where those words
 survive.  A readable C translation is a later deliverable.
 
+## Runtime Target
+
+Run the recovered TX-2 machine image in a web browser through WebAssembly.
+The simulator already contains the `tx2-web` WASM crate and browser
+interface.  Extend that runtime with the display, light pen, switches, and
+other devices that Sketchpad requires.  Keep the recovered assembly and
+its assembled machine image authoritative.  Use the later C translation
+as a readable reference implementation and an optional second WASM build.
+
 ## Preserved Baselines
 
 | Material | Upstream commit | Local marker |
