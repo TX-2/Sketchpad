@@ -71,18 +71,13 @@ skipped as they were not necessary, but they are indicated in the
 table below, along with the changes that have been applied.
 
 ```text
-sk.tx2as:851:39
-found arrow after an unexpected macro terminator
++sk.tx2as:2649:78
++found `*` after the `LGORR` macro invocation
 ```
-
-The line appears to invoke `MOVEB`, but it uses `@times@` where the macro
-definition requires `|`.  Check the scan and other copies before changing
-the line.
-
 
 ### Apparent MOVEB definition/use inconsistency
 
-Here is the macro definition:
+Here is the macro definition for MOVEB:
 
 ```
 [meta file_name=102726903-05-01-acc.pdf pdf_page=16 doc_page=14 type=macros proof=1]
@@ -97,7 +92,8 @@ MKN@sub_T@@sub_2@D
 @hand@@hand@EMD
 ```
 
-Here are the calls to this macro:
+Here are the calls to this macro; they don't seem to use the pipe
+symbol `|`:
 
 ```
 [meta file_name=102726903-05-01-acc.pdf pdf_page=24 doc_page=22 type=code proof=1]
@@ -118,7 +114,6 @@ The sibling TX-2 simulator checkout uses branch
 RC words and treats an omitted pipe address as zero.  Commit `4d6bf6c`
 adds the M4 exclusive-OR operator as `@xor@`.  Commit `81e83f9` accepts
 bare zero-parameter macros.  The complete workspace test suite passes.
->>>>>>> theirs
 
 ## Evidence Order
 
@@ -172,6 +167,7 @@ which instruction is likely correct.
 | R007a | `sk.tx2as:885,887,888` | speculative | PDF pages 24 and 25; surrounding uses of subscript use `α` with 47TABLE, it's a reasonable assumption that the unreadable blob is also `α` | Restore three `α` subscripts |
 | R007b | `sk.tx2as:947,975` | partly corroborated | PDF page 25; bit values in SKZ/SKN instructions matched with the button functions described in Appendix E of the Sutherland thesis | Restore draw selector `1.8`, and constraint selector `2.8`. |
 | R008 | `sk.tx2as:2409` | wild-guesswork | PDF page 51; illegible blob, but there is no `GARB8` tag | Assume illegible characer is `3`, producing `JPQ GARB3`. |
+| R009 | `sk.tx2as:2501` | speculative | PDF page 53; repeated `META|α LIST` forms elsewhere | Preserve the printed subscript position of the pipe with `@sub_pipe@`; it is likely that a subscript pipe symbol was incorrectly read as a normal pipe symbol in the transcription process. |
 
 ## Publication Gate
 
