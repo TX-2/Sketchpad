@@ -173,7 +173,7 @@ SCSZ= 200034
 SCCEN= 200035
 S= 7
 START76= 200067
-SWITCH= 377621
+SWITCH= 377621  [ This is the address of the External Input Register. ]
 SIZE= 11        **SIZE OF BLOCK
 SCALERS= 3&times;MASBL+PICTURES
 SPECB= 2        **SPECIFIC BLOCKS
@@ -907,13 +907,69 @@ READIT&rarr;     <sup>1</sup>STE READITEX
                 REX <sub>&alpha;</sub> 0
                 hSXL <sub>&alpha;</sub> *47TABLE
                 hJPQ ALLREAD
-                LDA <sub>?</sub> 47TABLE+1
+                LDA <sub>&alpha;</sub> 47TABLE+1 [XXX: GUESSWORK: the <sub>&alpha;</sub> is a guess, based on the surrounding code, the original is entirely illegible.]
                 STA 76BUT
-                INX <sub>?</sub> 1
-                DPX <sub>?</sub> 76TABLE
+                INX <sub>&alpha;</sub> 1
+                DPX <sub>&alpha;</sub> 76TABLE
+
+[ The TX-2 External Input Register has address 377621 and can be
+  manipulated with a push-button box.  James Youngman's hypothesis is
+  that 76BUT is the address of this register.  Appendix B of Ivan
+  E. Sutherland's thesis (page 144) lists the button assignments:
+
+
+--- Library write (bit: special start point)
+1.1 Garbage
+1.2 Delete Constraints (meta button must be pressed)
+1.3 Delete
+1.4 Delete points (meta button must be pressed)
+1.5 Delete picture  (meta button must be pressed)
+1.6 Stop
+1.7 Circle Center
+1.8 Draw
+1.9 Copy 23
+2.1 Move
+2.2 Designate
+2.3 Change Instance
+2.4 Instance
+2.5 Copy 22
+2.6 Tie
+2.7 Unfix
+2.8 Constraint
+2.9 Horv
+3.1 Copy 21
+3.3 Fix
+3.6 Copy 20
+3.7 Number
+3.9 Library
+4.3 IBM (Read)
+4.3 IBM (Write)  (meta button must be pressed)
+4.3 Text
+4.4 Dismember
+4.5 Disorder
+4.6 Order
+4.7 Punch
+4.8 Plot
+4.9 Hold
+
+
+Hand-written on the listing (with caption "For Movie") we have these:
+
+1.1 Cons
+1.2 Horv
+1.3 Del
+1.4 Tie
+1.5 Inst
+1.6 Move
+1.7 Center
+1.8 Draw
+1.9 Copy
+
+]
+
 PAGE1D&rarr;     SKZ <sub>1</sub><sub>.</sub><sub>6</sub> 76BUT [Handwritten: "<- JUNK 2.1", "JUNK" is crossed out]
                 hJPQ STOPMOVEP
-                SKZ <sub>1</sub><sub>.</sub><sub>?</sub> 76BUT
+                SKZ <sub>1</sub><sub>.</sub><sub>8</sub> 76BUT [Likely 1.8 based on the External Input Register bit 1.8 assignment "Draw"]
                 hJPQ STARTDRAW
                 SKZ <sub>1</sub><sub>.</sub><sub>7</sub> 76BUT
                 hJPQ DESIGNATE
@@ -942,47 +998,50 @@ PAGE1D&rarr;     SKZ <sub>1</sub><sub>.</sub><sub>6</sub> 76BUT [Handwritten: "<
                 hJPQ MAKESCALER
                 SKZ <sub>4</sub><sub>.</sub><sub>1</sub> 76BUT
                 hJPQ MGPSTART
-                SKZ <sub>2</sub><sub>.</sub><sub>?</sub> 76BUT [Handwritten: "<- 1.1"]
+                SKZ <sub>2</sub><sub>.</sub><sub>8</sub> 76BUT [Handwritten: "<- 1.1"] [Button: Constraint, confirming that this is bit 2.8 based on Appendix B of Sutherland's thesis.]
                 hJPQ MAKECONS
-PAGE1E&rarr;     SKZ <sub>2</sub><sub>.</sub><sub>9</sub> 76BUT [Handwritten: "<- 1.2"]
+PAGE1E&rarr;     SKZ <sub>2</sub><sub>.</sub><sub>9</sub> 76BUT [Handwritten: "<- 1.2"] [Button: Horv]
                 hJPQ TRUEUP
-                SKZ <sub>2</sub><sub>.</sub><sub>6</sub> 76BUT [Handwritten: "<- 1.4"]
+                SKZ <sub>2</sub><sub>.</sub><sub>6</sub> 76BUT [Handwritten: "<- 1.4"] [Button: Tie]
                 hJPQ MAKPATA
-                SKZ <sub>2</sub><sub>.</sub><sub>4</sub> 76BUT [Handwritten: "<- 1.5"]
+                SKZ <sub>2</sub><sub>.</sub><sub>4</sub> 76BUT [Handwritten: "<- 1.5"] [Button: INST=Instance]
                 hJPQ SUBPIC
                 SKZ <sub>2</sub><sub>.</sub><sub>3</sub> 76BUT
                 hJPQ DUMMY
-                SKZ <sub>1</sub><sub>.</sub><sub>9</sub> 76BUT
+                SKZ <sub>1</sub><sub>.</sub><sub>9</sub> 76BUT [Button: Copy 23]
                 hJPQ CPY1
-                SKZ <sub>2</sub><sub>.</sub><sub>5</sub> 76BUT
+                SKZ <sub>2</sub><sub>.</sub><sub>5</sub> 76BUT [Button: Copy 22]
                 hJPQ CPY2
-                SKZ <sub>3</sub><sub>.</sub><sub>1</sub> 76BUT
+                SKZ <sub>3</sub><sub>.</sub><sub>1</sub> 76BUT [Button: Copy 21]
                 hJPQ CPY3
-                SKZ <sub>3</sub><sub>.</sub><sub>6</sub> 76BUT
+                SKZ <sub>3</sub><sub>.</sub><sub>6</sub> 76BUT [Button: Copy 20]
                 hJPQ CPY4
-                SKZ <sub>2</sub><sub>.</sub><sub>2</sub> 76BUT
+                SKZ <sub>2</sub><sub>.</sub><sub>2</sub> 76BUT [Button: Designate]
                 hJPQ DESIGIT
-                SKZ <sub>2</sub><sub>.</sub><sub>7</sub> 76BUT
+                SKZ <sub>2</sub><sub>.</sub><sub>7</sub> 76BUT [Button: Unfix]
                 hJPQ UNFIX
-                SKZ <sub>3</sub><sub>.</sub><sub>3</sub> 76BUT
+                SKZ <sub>3</sub><sub>.</sub><sub>3</sub> 76BUT [Button: Fix]
                 hJPQ FIXIT
-                SKZ <sub>4</sub><sub>.</sub><sub>4</sub> 76BUT
+                SKZ <sub>4</sub><sub>.</sub><sub>4</sub> 76BUT [Button: Dismember]
                 hJPQ UNMAC
                 SKZ <sub>1</sub><sub>.</sub><sub>1</sub> 76BUT [Handwritten: "<- 2.8"]
                 hJPQ MOVEPIC
-                SKZ <sub>4</sub><sub>.</sub><sub>6</sub> 76BUT
+                SKZ <sub>4</sub><sub>.</sub><sub>6</sub> 76BUT [Button: Order]
                 hJPQ ORDSTARTB  ** BEST
-                SKZ <sub>4</sub><sub>.</sub><sub>5</sub> 76BUT
+                SKZ <sub>4</sub><sub>.</sub><sub>5</sub> 76BUT [Button: Disorder]
                 hJPQ ORDSTARTW  ** WORST
-PAGE1F&rarr;     SKN <sub>4</sub><sub>.</sub><sub>1</sub><sub>0</sub> SWITCH       ** IF ONE, DO DEADLY DELETIONS
+
+  [ SWITCH is the address of the External Input Register. ]
+<hr>
+PAGE1F&rarr;     SKN <sub>4</sub><sub>.</sub><sub>1</sub><sub>0</sub> SWITCH  [meta] ** IF ONE, DO DEADLY DELETIONS
                 JPQ PAGE1G
-                SKZ <sub>1</sub><sub>.</sub><sub>2</sub> 76BUT
+                SKZ <sub>1</sub><sub>.</sub><sub>2</sub> 76BUT [Button: Delete Constraints]
                 hJPQ CONSTOUT
-                SKZ <sub>1</sub><sub>.</sub><sub>4</sub> 76BUT
+                SKZ <sub>1</sub><sub>.</sub><sub>4</sub> 76BUT [Button: Delete Points]
                 hJPQ POINTSOUT
-                SKZ <sub>1</sub><sub>.</sub><sub>5</sub> 76BUT
+                SKZ <sub>1</sub><sub>.</sub><sub>5</sub> 76BUT [Button: Delete Picture]
                 hJPQ PICOUT
-                SKN <sub>4</sub><sub>.</sub><sub>3</sub> 76BUT [best guess: <sub>3</sub>]
+                SKN <sub>4</sub><sub>.</sub><sub>3</sub> 76BUT [Button: IBM, confirming Jurij's guess: <sub>3</sub>]
 
 <hr>
 [meta file_name=102726903-05-01-acc.pdf pdf_page=26 doc_page=24 type=code proof=1]
