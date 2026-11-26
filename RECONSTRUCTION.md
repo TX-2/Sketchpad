@@ -61,6 +61,56 @@ Some of Graham Goudeau's repairs identified as "R..." have been
 skipped as they were not necessary, but they are indicated in the
 table below, along with the changes that have been applied.
 
+```text
+sk.tx2as:851:39
+found arrow after an unexpected macro terminator
+```
+
+The line appears to invoke `MOVEB`, but it uses `@times@` where the macro
+definition requires `|`.  Check the scan and other copies before changing
+the line.
+
+
+### Apparent MOVEB definition/use inconsistency
+
+Here is the macro definition:
+
+```
+[meta file_name=102726903-05-01-acc.pdf pdf_page=16 doc_page=14 type=macros proof=1]
+[Page header: "IES 2XMX 012"]
+[...]
+@hand@@hand@DEF MOVEB|A@times@B@arr@C@times@D
+T1=A
+T2=C
+SKN@sub_T@@sub_1@B
+SUZ@sub_T@@sub_2@D
+MKN@sub_T@@sub_2@D
+@hand@@hand@EMD
+```
+
+Here are the calls to this macro:
+
+```
+[meta file_name=102726903-05-01-acc.pdf pdf_page=24 doc_page=22 type=code proof=1]
+[Page header: "IES 2XMX 002"]
+[...]
+47LITEIT@arr@
+                MOVEB@times@DESIGNATED@arr@22@times@PAGE1
+[...]
+[meta file_name=102726903-05-01-acc.pdf pdf_page=35 doc_page=33 type=code proof=1]
+[Page header: "IES 2XMX 015"]
+                MOVEB@times@ATPOINT@arr@21@times@DESTS
+```
+
+## Validator Changes
+
+The sibling TX-2 simulator checkout uses branch
+`sketchpad-reconstruction`.  Commit `d3d1d9b` expands simple macros inside
+RC words and treats an omitted pipe address as zero.  Commit `4d6bf6c`
+adds the M4 exclusive-OR operator as `@xor@`.  Commit `81e83f9` accepts
+bare zero-parameter macros.  The complete workspace test suite passes.
+>>>>>>> theirs
+
 ## Evidence Order
 
 Use the strongest available evidence first:
