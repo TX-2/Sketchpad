@@ -2406,7 +2406,7 @@ GARBS@arr@      INX @sub_beta@ 0
                 JPQ GARB4A
 GARB6@arr@      hLDE @sub_S@ LIST-1
                 @sup_1@SED { 0}
-                JPQ GARB?       [problem: illegible character]
+                JPQ GARB3       [XXX: GUESSWORK: the 3 in GARB3 is a guess, the original is entirely illegible]
                 hLDE GARBA
                 @sup_1@STE @sub_S@ LIST-1
                 RSX @sub_S@@sub_pipe@@sub_S@ LIST

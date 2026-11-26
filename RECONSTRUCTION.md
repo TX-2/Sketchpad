@@ -171,6 +171,7 @@ which instruction is likely correct.
 | R006 | `sk.tx2as:830,832` | wild-guesswork | Very blurred glyphs, mostly guesswork | Read both missing bit numbers as `8`; we will need to come back and try to verify these changes on the basis of the behaviour of the program. These lines were marked with "XXX: GUESSWORK".|
 | R007a | `sk.tx2as:885,887,888` | speculative | PDF pages 24 and 25; surrounding uses of subscript use `α` with 47TABLE, it's a reasonable assumption that the unreadable blob is also `α` | Restore three `α` subscripts |
 | R007b | `sk.tx2as:947,975` | partly corroborated | PDF page 25; bit values in SKZ/SKN instructions matched with the button functions described in Appendix E of the Sutherland thesis | Restore draw selector `1.8`, and constraint selector `2.8`. |
+| R008 | `sk.tx2as:2409` | wild-guesswork | PDF page 51; illegible blob, but there is no `GARB8` tag | Assume illegible characer is `3`, producing `JPQ GARB3`. |
 
 ## Publication Gate
 
