@@ -168,6 +168,7 @@ which instruction is likely correct.
 | R007b | `sk.tx2as:947,975` | partly corroborated | PDF page 25; bit values in SKZ/SKN instructions matched with the button functions described in Appendix E of the Sutherland thesis | Restore draw selector `1.8`, and constraint selector `2.8`. |
 | R008 | `sk.tx2as:2409` | wild-guesswork | PDF page 51; illegible blob, but there is no `GARB8` tag | Assume illegible characer is `3`, producing `JPQ GARB3`. |
 | R009 | `sk.tx2as:2501` | speculative | PDF page 53; repeated `META|α LIST` forms elsewhere | Preserve the printed subscript position of the pipe with `@sub_pipe@`; it is likely that a subscript pipe symbol was incorrectly read as a normal pipe symbol in the transcription process. |
+| R010 | `sk.tx2as:3487` | verified | The text clearly reads `HEADER` rather than `HEADERS`, this was just a transcription error | Correct `HEADERS` to `HEADER`. |
 
 ## Publication Gate
 
