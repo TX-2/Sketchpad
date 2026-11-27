@@ -2129,7 +2129,7 @@ COPYITA@arr@
                 LGORR@hamb@PICBLKS@times@@alpha@=S@arr@COPYDUP@arr@COPYFLS
 COPYDUP@arr@
                 @sup_1@STE COPYDUPX
-                @delta@@square@@hamb@TYPE,@alpha@
+                @alpha@@square@@hamb@TYPE,@alpha@ [XXX: GUESSWORK: @alpha@ here is speculative., ]
                 MOVEL@hamb@TYPE@times@@alpha@@arr@SPECB@times@@delta@   ** PUT IT FIRST
                 MAKA@arr@@gamma@        ** MAKE A NEW ONE
                 @sup_1@@sup_6@RSX @sub_S@@sub_pipe@@sub_gamma@ LIST
